@@ -24,8 +24,9 @@ FROM python:3.12-slim AS prod
 ENV PATH=/opt/venv/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     ENVIRONMENT=production
-# Atualiza o zlib1g da base: o Trivy (HIGH, com correção publicada) barra a imagem sem isto.
-RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade zlib1g     && rm -rf /var/lib/apt/lists/*
+# Atualiza pacotes da base com correções publicadas (o Trivy barra HIGH/CRITICAL corrigíveis).
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 COPY migrations ./migrations
