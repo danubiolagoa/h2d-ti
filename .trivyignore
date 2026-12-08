@@ -1,3 +1,11 @@
 # Exceções do Trivy. Cada linha precisa de justificativa e de prazo: depois do prazo ela
 # deixa de valer e o CI volta a falhar, o que força a reavaliação.
 
+# golang.org/x/net/html (v0.60.0) no binário do Caddy (imagem oficial caddy:2-alpine / 2.11.9):
+# negação de serviço ao processar HTML malformado (CVE-2026-78661). Já tem correção (x/net 0.62.0),
+# mas a imagem oficial ainda não a incorpora. O Caddy aqui só serve a SPA estática e faz proxy da
+# API (infra/Caddyfile: encode, respond, reverse_proxy, try_files e file_server, sem a
+# diretiva templates), então não processa HTML enviado por terceiros. Reavaliar quando sair
+# uma imagem nova do Caddy.
+CVE-2026-78661 exp:2027-01-07
+
