@@ -24,7 +24,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28,<0.29",
+    "httpx>=0.28,<0.30",
     "pip-audit>=2.9",
     "pyright>=1.1.414",
     "pytest>=9.2,<10",
